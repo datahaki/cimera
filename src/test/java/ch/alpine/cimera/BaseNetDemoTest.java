@@ -8,6 +8,7 @@ import org.junit.jupiter.api.TestFactory;
 
 import ch.alpine.bridge.cgr.InstanceDiscovery;
 import ch.alpine.bridge.cgr.InstanceRecord;
+import ch.alpine.bridge.io.GitHubCI;
 import ch.alpine.cicada.lay.NetLayer;
 import ch.alpine.cicada.lay.NetLayers;
 import ch.alpine.cicada.los.LossFunction;
@@ -59,6 +60,7 @@ class BaseNetDemoTest {
   }
 
   private static void acceptSingle(InstanceRecord<BaseNetDemo> instanceRecord) {
+    try {
     BaseNetDemo baseNetDemo = instanceRecord.supplier().get();
     for (NetOptimizers netOptimizers : NetOptimizers.values()) {
       NetTrainComponent netTrainComponent = baseNetDemo.createNetTrainComponent();
@@ -97,6 +99,11 @@ class BaseNetDemoTest {
         netTrain.netOptimizer().update();
       }
       NetLayers.parametersAsMatrix(netLayer);
+    }
+    } catch (Exception e) {
+      GitHubCI.SEVERE.force_println(instanceRecord);
+
+      throw e;
     }
   }
 

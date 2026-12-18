@@ -16,6 +16,6 @@ enum GrayscaleImage {
   public static final Scalar xFF = RealScalar.of(255.0);
 
   public Tensor load_unitize() {
-    return Import.of("ch/alpine/subfit/img/gray_" + name() + ".png").divide(xFF);
+    return Import.of("ch/alpine/cimera/img/gray_" + name() + ".png").divide(xFF);
   }
 }

@@ -18,6 +18,7 @@ bin/
 # datahaki
 testall.sh
 gendocs.sh
+CONVENTIONS.md
 
 # intelliJ
 .idea/

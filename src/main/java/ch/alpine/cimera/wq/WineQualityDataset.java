@@ -15,7 +15,7 @@ enum WineQualityDataset {
   public static final int QUALITY_NUMEL = 11;
 
   private WineQualityDataset() {
-    Tensor tensor = Import.of("ch/alpine/subfit/wq/winequality-" + name().toLowerCase() + ".csv");
+    Tensor tensor = Import.of("ch/alpine/cimera/wq/winequality-" + name().toLowerCase() + ".csv");
     builder = DatasetBuilder.of(tensor);
     int last = Integers.requireEquals(builder.columns() - 1, QUALITY_INDEX);
     for (int i = 0; i < last; ++i)
