@@ -26,7 +26,7 @@ public enum NetShows {
     for (int i = 0; i < tensors.length; ++i) {
       Tensor XY = Tensor.of(tensors[i].stream().filter(xy -> Sign.isPositive(xy.Get(1))));
       if (!Tensors.isEmpty(XY)) {
-        IO.println("plotting: " + XY);
+        // IO.println("plotting: " + XY);
         show.add(ListLinePlot.of(XY)).setLabel(NetTrain.LOSS_LABELS[i]);
       }
     }
