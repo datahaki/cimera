@@ -23,7 +23,6 @@ import ch.alpine.tensor.Scalar;
 @ReflectionMarker
 class SequencePredictDemo extends BaseNetDemo {
   public final SequencesDataCreator sequencesDataCreator = new SequencesDataCreator();
-  public Integer samples = 200;
   public Integer d_hidden = 64;
   public Scalar dropout_p = RealScalar.of(0.03);
   public Scalar l2 = RealScalar.of(0.03);

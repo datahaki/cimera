@@ -37,8 +37,10 @@ import ch.alpine.tensor.red.MeanSummaryStatistics;
 
 @ReflectionMarker
 public abstract class NetTrainComponent extends JComponent implements NetTrainListener {
+  /** upper limit for very fast network */
   private static final int MAX_EPOCHS = 20_000;
-  private final Watchdog watchdog = SoftWatchdog.barking(Quantity.of(200, "ms"));
+  /** redraw period */
+  private final Watchdog watchdog = SoftWatchdog.barking(Quantity.of(500, "ms"));
   private final NetParamStatTracker netParamStatTracker = new NetParamStatTracker();
   private final NetParamDeltaTracker netParamDeltaTracker = new NetParamDeltaTracker();
   private volatile boolean running = true;

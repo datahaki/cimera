@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.cimera;
 
 import java.util.stream.Stream;

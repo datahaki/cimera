@@ -66,7 +66,6 @@ class PenguinSpxDemo extends BaseNetDemo {
           new Flatten1Layer(), //
           optLinearChain.create(vi + 4, 4), //
           new TakeListLayer(3, 1));
-      // TODO bad API design
       NetModel m1 = NetModels.softmax_argMax(IdentityLayer.INSTANCE);
       NetModel m2 = new NetModel(SingletonLayer.VectorToScalar, SquaredErrorLoss.INSTANCE);
       NetModel netModel = NetModels.output(netLayer, List.of(m1, m2));
