@@ -11,7 +11,7 @@ import ch.alpine.tensor.io.Import;
 
 enum SequencesData {
   CHROMA("Chroma"),
-  O_H_LH("OneHotLH"),
+  CHROMA_LH("ChromaLH"),
   //
   ;
 
