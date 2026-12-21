@@ -31,6 +31,7 @@ import ch.alpine.tensor.pdf.d.DiscreteUniformDistribution;
 import ch.alpine.tensor.red.FirstPosition;
 import ch.alpine.tensor.red.Max;
 import ch.alpine.tensor.red.Tally;
+import ch.alpine.tensor.red.Total;
 
 enum AttentionTask {
   /** "Find the token following B"
@@ -705,6 +706,35 @@ enum AttentionTask {
     @Override
     boolean isSameType() {
       return false;
+    }
+  },
+  HALF_CAT_CHOICES {
+    @Override
+    TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
+      Scalar QUERY = RealScalar.of(v - 1);
+      Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
+      Tensor vector = RandomVariate.of(distribution, length - 1);
+      Scalar sum = Total.ofVector(vector);
+      vector.append(QUERY);
+      int index = sum.number().intValue() % 2;
+      return new TrainingEntry(vector, RealScalar.of(index == 0 //
+          ? randomGenerator.nextInt(0, v / 2)
+          : randomGenerator.nextInt(v / 2, v - 1)));
+    }
+
+    @Override
+    int queryIndex(int length) {
+      return length - 1;
+    }
+
+    @Override
+    int numClasses(Integer length, Integer v) {
+      return v - 1;
+    }
+
+    @Override
+    boolean isSameType() {
+      return true;
     }
   },
   CHAMELEON_ASSOC {
