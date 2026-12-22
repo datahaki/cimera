@@ -10,7 +10,7 @@ import ch.alpine.bridge.fig.plt.ArrayPlot;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.cicada.lay.NetChains;
 import ch.alpine.cicada.lay.NetLayer;
-import ch.alpine.cicada.lay.emb.VectorEmbeddingLayer;
+import ch.alpine.cicada.lay.emb.EmbeddingLayer;
 import ch.alpine.cicada.lay.sca.ElementwiseLayers;
 import ch.alpine.cicada.lay.str.Flatten1Layer;
 import ch.alpine.cicada.lay.str.SingletonLayer;
@@ -31,6 +31,7 @@ import ch.alpine.tensor.num.Boole;
 import ch.alpine.tensor.sca.Ceiling;
 import ch.alpine.tensor.sca.pow.Sqrt;
 
+/** demo trains if whether input is sorted */
 @ReflectionMarker
 class EmbedDemo extends BaseNetDemo {
   public Integer S = 3;
@@ -57,7 +58,7 @@ class EmbedDemo extends BaseNetDemo {
     @Override
     public NetModelData createNetModelData() {
       NetModel netModel = NetModels.logits( //
-          new VectorEmbeddingLayer(V, D), //
+          new EmbeddingLayer(V, D), //
           new Flatten1Layer(), //
           NetChains.linear(between, S * D, 16, 8, 1), //
           SingletonLayer.VectorToScalar);

@@ -1,6 +1,8 @@
 // code by gemini, jph
 package ch.alpine.cimera.sto;
 
+import java.util.Map;
+import java.util.Map.Entry;
 import java.util.random.RandomGenerator;
 
 import ch.alpine.cicada.run.TrainingData;
@@ -10,11 +12,17 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Drop;
+import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomVariate;
+import ch.alpine.tensor.pdf.d.CategoricalDistribution;
 import ch.alpine.tensor.pdf.d.DiscreteUniformDistribution;
+import ch.alpine.tensor.red.Tally;
 import ch.alpine.tensor.red.Total;
+import ch.alpine.tensor.sca.Mod;
+import ch.alpine.tensor.sca.ply.Polynomial;
 
 enum StochasticTask {
   HALF_CAT_CHOICES {
@@ -98,7 +106,68 @@ enum StochasticTask {
       int bnd = v / 3;
       return index == y_int / bnd;
     }
-  },;
+  },
+  TALLY_BASED {
+    @Override
+    TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
+      Distribution distribution = DiscreteUniformDistribution.forArray(v);
+      while (true) {
+        Tensor x = RandomVariate.of(distribution, length);
+        Map<Tensor, Long> map = Tally.of(x);
+        Tensor unscaledPdf = Array.same(RealScalar.ONE, v);
+        for (Entry<Tensor, Long> entry : map.entrySet()) {
+          if (entry.getValue() % 2 == 1) {
+            Scalar s = (Scalar) entry.getKey();
+            unscaledPdf.set(RealScalar.ZERO, s.number().intValue());
+          }
+        }
+        if (Scalars.isZero(Total.ofVector(unscaledPdf)))
+          continue;
+        CategoricalDistribution categoricalDistribution = //
+            CategoricalDistribution.fromUnscaledPDF(unscaledPdf);
+        Scalar y = RandomVariate.of(categoricalDistribution);
+        return new TrainingEntry(x, y);
+      }
+    }
+
+    @Override
+    int numClasses(Integer length, Integer v) {
+      return v;
+    }
+
+    @Override
+    boolean valid(int v, Tensor x, Scalar y) {
+      Map<Tensor, Long> map = Tally.of(x);
+      long count = map.getOrDefault(y, 0L) % 2;
+      return count == 0;
+    }
+  },
+  PRIME_POLY {
+    @Override
+    TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
+      Distribution distribution = DiscreteUniformDistribution.forArray(v);
+      while (true) {
+        Tensor x = RandomVariate.of(distribution, length);
+        Scalar y = RandomVariate.of(distribution);
+        Scalar t = Polynomial.of(x.add(Range.of(0, length))).apply(y);
+        if (Scalars.isZero(Mod.function(RealScalar.TWO).apply(t)))
+          return new TrainingEntry(x, y);
+      }
+    }
+
+    @Override
+    int numClasses(Integer length, Integer v) {
+      return v;
+    }
+
+    @Override
+    boolean valid(int v, Tensor x, Scalar y) {
+      Scalar t = Polynomial.of(x.add(Range.of(0, x.length()))).apply(y);
+      return Scalars.isZero(Mod.function(RealScalar.TWO).apply(t));
+    }
+  }
+  //
+  ;
 
   record TrainingEntry(Tensor x, Tensor y) {
   }

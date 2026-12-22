@@ -45,6 +45,12 @@ public abstract class StochasticTrainComponent extends AbstractTrainComponent {
     }
     Scalar val = sum.divide(RealScalar.of(length));
     tableBuilder.appendRow(RealScalar.of(netTrain.getTotalEpochs()), val.maps(SI.PERCENT.unitConvert()));
+    // {
+    // Tensor tensor = Tuples.of(Range.of(0, 6), 3);
+    // Tensor forwardBatch = netLayer.forwardBatch(tensor);
+    // Map<Tensor, Long> map = Tally.sorted(forwardBatch);
+    // IO.println(map);
+    // }
     return true;
   }
 }

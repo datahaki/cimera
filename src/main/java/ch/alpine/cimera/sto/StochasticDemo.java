@@ -71,7 +71,7 @@ class StochasticDemo extends BaseNetDemo {
   public Boolean rope = true;
   public Boolean causal = false;
   public Scalar l2 = RealScalar.of(0.001);
-  public final OptLinearChain optLinearChain = new OptLinearChain(24);
+  public final OptLinearChain optLinearChain = new OptLinearChain();
   public final OptTask optTask = new OptTask();
 
   @Override

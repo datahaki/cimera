@@ -20,6 +20,7 @@ public abstract class BaseNetDemo implements ManipulateProvider {
   private NetTrainComponent netTrainComponent;
   // ---
   public transient Fuse retrain = Fuse.init();
+  // public transient Fuse export = Fuse.init();
   public Integer seed = 0;
   public Integer _batch_size = 50;
   @FieldInitCollapsed
@@ -44,6 +45,11 @@ public abstract class BaseNetDemo implements ManipulateProvider {
         netTrainComponent.cancel();
       }
     }
+    // if (export.getAndClear()) {
+    // if (Objects.nonNull(netTrainComponent)) {
+    //
+    // }
+    // }
     return Objects.isNull(netTrainComponent) //
         ? new JLabel("press button to start", SwingConstants.CENTER)
         : netTrainComponent;
