@@ -37,10 +37,14 @@ import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
 class ImageApproxDemo extends BaseNetDemo {
-  public GrayscaleImage imageName = GrayscaleImage.ma;
+  public GrayscaleImage imageName = GrayscaleImage.wa;
   public Integer samples = 60;
   public final OptFourier optFourier = new OptFourier();
   public final OptLinearChain optLinearChain = new OptLinearChain(80);
+
+  public ImageApproxDemo() {
+    optParam._eta = RealScalar.of(0.005);
+  }
 
   @Override
   public NetTrainComponent createNetTrainComponent() {

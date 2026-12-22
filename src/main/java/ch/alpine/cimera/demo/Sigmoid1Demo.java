@@ -38,7 +38,7 @@ import ch.alpine.tensor.sca.Clips;
 class Sigmoid1Demo extends BaseNetDemo {
   public static final Clip DOMAIN = Clips.absoluteOne();
   public Integer samples = 30;
-  public final OptLinearChain optLinearChain = new OptLinearChain();
+  public final OptLinearChain optLinearChain = new OptLinearChain(16, 8);
 
   @Override
   public NetTrainComponent createNetTrainComponent() {

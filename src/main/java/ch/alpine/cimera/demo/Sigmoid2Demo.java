@@ -42,7 +42,7 @@ class Sigmoid2Demo extends BaseNetDemo {
   private static final Clip DOMAIN = Clips.absoluteOne();
   public Integer variability = 5;
   public Integer samples = 50;
-  public final OptLinearChain optLinearChain = new OptLinearChain();
+  public final OptLinearChain optLinearChain = new OptLinearChain(16, 8);
 
   @Override
   public NetTrainComponent createNetTrainComponent() {

@@ -21,7 +21,7 @@ public abstract class BaseNetDemo implements ManipulateProvider {
   // ---
   public transient Fuse retrain = Fuse.init();
   public Integer seed = 0;
-  public Integer batch_size = 20;
+  public Integer _batch_size = 50;
   @FieldInitCollapsed
   public final OptParam optParam = new OptParam();
 
@@ -34,7 +34,7 @@ public abstract class BaseNetDemo implements ManipulateProvider {
         netTrainComponent = createNetTrainComponent();
         executorService.submit(() -> {
           try {
-            netTrainComponent.runAsBatches(optParam, batch_size);
+            netTrainComponent.runAsBatches(optParam, _batch_size);
             netTrainComponent.cancel();
           } catch (Exception exception) {
             exception.printStackTrace();

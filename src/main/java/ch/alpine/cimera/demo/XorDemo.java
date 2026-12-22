@@ -9,6 +9,7 @@ import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ArrayPlot;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.cicada.lay.NetLayer;
+import ch.alpine.cicada.lay.sca.ElementwiseLayers;
 import ch.alpine.cicada.lay.str.SingletonLayer;
 import ch.alpine.cicada.mod.NetModel;
 import ch.alpine.cicada.mod.NetModels;
@@ -29,7 +30,7 @@ import ch.alpine.tensor.sca.Mod;
 /** the smallest network is 2->Linear[2,1]->Tanh/Sigmoid->1 */
 @ReflectionMarker
 class XorDemo extends BaseNetDemo {
-  public final OptLinearChain optLinearChain = new OptLinearChain();
+  public final OptLinearChain optLinearChain = new OptLinearChain(ElementwiseLayers.TANH, 2);
 
   @Override
   public NetTrainComponent createNetTrainComponent() {

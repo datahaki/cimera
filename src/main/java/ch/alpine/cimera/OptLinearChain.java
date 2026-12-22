@@ -29,6 +29,11 @@ public class OptLinearChain {
     hidden = Tensors.vectorInt(dims);
   }
 
+  public OptLinearChain(ElementwiseLayers between, int... dims) {
+    this.between = between;
+    hidden = Tensors.vectorInt(dims);
+  }
+
   public NetLayer create(int d_in, int d_out) {
     List<Integer> list = new ArrayList<>();
     list.add(d_in);

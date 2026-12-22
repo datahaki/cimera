@@ -14,6 +14,7 @@ import ch.alpine.cimera.NetTrainComponent;
 import ch.alpine.cimera.OptParam;
 import ch.alpine.cimera.sat.AttentionDemo.Mode;
 import ch.alpine.tensor.Rational;
+import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
@@ -33,6 +34,7 @@ class AttentionDemoTest {
     NetTrainComponent netTrainComponent = attentionDemo.createNetTrainComponent();
     NetModelData netModelData = netTrainComponent.createNetModelData();
     OptParam optParam = attentionDemo.optParam;
+    optParam._eta = RealScalar.of(0.003);
     NetTrain netTrain = new NetTrain(netModelData.netModel(), optParam.create());
     netTrain.setMaxEpochs(10);
     netModelData.init();

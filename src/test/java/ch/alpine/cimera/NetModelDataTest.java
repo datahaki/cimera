@@ -36,7 +36,7 @@ class NetModelDataTest {
       NetTrainComponent netTrainComponent = baseNetDemo.createNetTrainComponent();
       netTrainComponent.setSize(200, 200);
       OptParam optParam = baseNetDemo.optParam;
-      optParam.eta = RealScalar.of(1e-8); // otherwise unstable!
+      optParam._eta = RealScalar.of(1e-8); // otherwise unstable!
       optParam.netOptimizers = netOptimizers;
       NetModelData netModelData = netTrainComponent.createNetModelData();
       NetModel netModel = netModelData.netModel();

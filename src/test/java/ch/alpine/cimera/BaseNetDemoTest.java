@@ -35,7 +35,7 @@ class BaseNetDemoTest {
       NetTrain netTrain = new NetTrain(netModelData.netModel(), optParam.create());
       netTrain.setMaxEpochs(2);
       netModelData.init(netTrainComponent.randomGenerator);
-      netTrain.runAsBatches(netModelData.supplier_trainingData(), baseNetDemo.batch_size);
+      netTrain.runAsBatches(netModelData.supplier_trainingData(), baseNetDemo._batch_size);
       NetLayer netLayer = netModelData.netModel().netLayer();
       Tensor X = netModelData.supplier_trainingData().get().xdata();
       Tensor Y1 = netLayer.forwardBatch(X);
