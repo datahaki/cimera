@@ -275,7 +275,7 @@ enum AttentionTask {
       Tensor pdf = EquiMax.prob(length - 1, v - 1);
       Distribution distribution = CategoricalDistribution.fromUnscaledPDF(pdf);
       Tensor vector = RandomVariate.of(distribution, randomGenerator, length - 1);
-      Scalar max = (Scalar) vector.stream().reduce(Max::of).get();
+      Scalar max = (Scalar) Max.of(vector);
       vector.append(QUERY);
       return new TrainingEntry(vector, max);
     }
