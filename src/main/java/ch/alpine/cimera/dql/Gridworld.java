@@ -15,13 +15,14 @@ import ch.alpine.cicada.opt.NetOptimizer;
 import ch.alpine.cicada.opt.NetOptimizerFactory;
 import ch.alpine.cicada.opt.NetOptimizers;
 import ch.alpine.extern.ArgMax;
+import ch.alpine.extern.Serialization;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.alg.UnitVector;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.d.BernoulliDistribution;
 import ch.alpine.tensor.red.Max;
@@ -36,41 +37,53 @@ public class Gridworld {
   final Scalar gamma = RealScalar.of(0.9);
   final Tensor states = Range.of(0, MAX_S + 1);
   final Scalar eta = RealScalar.of(0.01);
+  final NetLayer netPredic;
   NetLayer netTarget;
-  // NetLayer netCritic;
+  final NetOptimizer netOptimizer;
 
-  class Episode {
-    Tensor past = Tensors.empty();
+  public Gridworld() {
+    // input: {pos}
+    // output:
+    netPredic = NetChain.join( //
+        SingletonLayer.ScalarToVector, //
+        NetChains.linear(ElementwiseLayers.RELU, 1, 16, 2));
+    NetLayers.initialize(netPredic);
+    NetOptimizerFactory netOptimizerFactory = NetOptimizers.SIMPLE.with(eta);
+    netOptimizer = netOptimizerFactory.apply(netPredic);
+    transfer();
+  }
 
-    public Episode(int start) {
-      NetOptimizerFactory netOptimizerFactory = NetOptimizers.SIMPLE.with(eta);
-      NetOptimizer netOptimizer = netOptimizerFactory.apply(netTarget);
-      Scalar s_prev = RealScalar.of(start);
-      for (int i = 0; i < 20; ++i) {
-        if (s_prev.equals(TERMINAL))
-          break;
-        Tensor Qs = NN(s_prev);
-        Scalar coin = RandomVariate.of(BernoulliDistribution.of(p_explore));
-        int action = Scalars.isZero(coin) //
-            ? ArgMax.of(Qs)
-            : ThreadLocalRandom.current().nextInt(2);
-        Scalar s_next = move(s_prev, action);
-        Scalar target = reward(s_next);
-        boolean done = s_next.equals(TERMINAL);
-        if (!done)
-          target = target.add(Max.of(NN(s_next)).multiply(gamma));
-        NetLoss netLoss = SquaredErrorLoss.INSTANCE.compute(Qs.Get(action), target);
-        Scalar factor = (Scalar) netLoss.gradOutput();
-        Tensor gradOutput = UnitVector.of(2, action).multiply(factor);
-        netTarget.back(gradOutput);
-        netOptimizer.update();
-        s_prev = s_next;
-      }
+  private void transfer() {
+    netTarget = Serialization.copy(netPredic);
+  }
+
+  public void episode(int start) {
+    Scalar s_prev = RealScalar.of(start);
+    for (int i = 0; i < 20; ++i) {
+      if (s_prev.equals(TERMINAL))
+        break;
+      Tensor Qs = NN(s_prev, true);
+      Scalar coin = RandomVariate.of(BernoulliDistribution.of(p_explore));
+      int action = Scalars.isZero(coin) //
+          ? ArgMax.of(Qs)
+          : ThreadLocalRandom.current().nextInt(2);
+      Scalar s_next = move(s_prev, action);
+      Scalar target = reward(s_next);
+      boolean done = s_next.equals(TERMINAL);
+      if (!done)
+        target = target.add(Max.of(NN(s_next, false)).multiply(gamma));
+      NetLoss netLoss = SquaredErrorLoss.INSTANCE.compute(Qs.Get(action), target);
+      Scalar factor = (Scalar) netLoss.gradOutput();
+      Tensor gradOutput = UnitVector.of(2, action).multiply(factor);
+      netPredic.back(gradOutput);
+      netOptimizer.update();
+      s_prev = s_next;
     }
   }
 
-  public Tensor NN(Scalar s) {
-    return netTarget.forward(s.divide(RealScalar.of(MAX_S)));
+  public Tensor NN(Scalar s, boolean predict) {
+    NetLayer netLayer = predict ? netPredic : netTarget;
+    return netLayer.forward(s.divide(RealScalar.of(MAX_S)));
   }
 
   public Scalar move(Scalar s, int a) {
@@ -82,23 +95,16 @@ public class Gridworld {
     return RealScalar.of(s_next.equals(RealScalar.of(8)) ? 10 : -1);
   }
 
-  public Gridworld() {
-    // input: {pos}
-    // output:
-    netTarget = NetChain.join( //
-        SingletonLayer.ScalarToVector, //
-        NetChains.linear(ElementwiseLayers.RELU, 1, 16, 2));
-    NetLayers.initialize(netTarget);
-    // netCritic = Serialization.copy(netTarget);
-  }
-
   static void main() {
     Gridworld gridworld = new Gridworld();
     for (int ep = 0; ep < 100; ++ep) {
-      int start = ThreadLocalRandom.current().nextInt(MAX_S + 1);
-      gridworld.new Episode(start);
+      int start = ThreadLocalRandom.current().nextInt(MAX_S + 10);
+      start = Math.min(start, MAX_S);
+      gridworld.episode(start);
+      if (ep % 10 == 0)
+        gridworld.transfer();
     }
     for (int s = 0; s < 10; ++s)
-      IO.println(gridworld.NN(RealScalar.of(s)));
+      IO.println(s+" -> "+gridworld.NN(RealScalar.of(s), false).maps(DecimalForm._2));
   }
 }

@@ -17,6 +17,7 @@ import javax.swing.JComponent;
 import ch.alpine.bridge.awt.RenderQuality;
 import ch.alpine.bridge.awt.VerticalTextDrawer;
 import ch.alpine.bridge.fig.GraphicsGrid;
+import ch.alpine.bridge.math.SI;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.wdog.SoftWatchdog;
 import ch.alpine.bridge.wdog.Watchdog;
@@ -28,6 +29,7 @@ import ch.alpine.cicada.run.NetParamStatTracker;
 import ch.alpine.cicada.run.NetTrain;
 import ch.alpine.cicada.run.NetTrainListener;
 import ch.alpine.extern.Serialization;
+import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.io.DecimalForm;
@@ -104,11 +106,11 @@ public abstract class NetTrainComponent extends JComponent implements NetTrainLi
           Optional<Scalar> optional = netTrain.getEpochAverage();
           if (optional.isPresent()) {
             Scalar epochAvg = optional.orElseThrow();
-            strings.add("epoch avg: " + epochAvg.maps(DecimalForm._3).toString());
-            // TODO !
-            // Scalar xdataAvg = epochAvg.divide(RealScalar.of(trainingData.xdata().length()));
-            // xdataAvg = SI.MILLISECONDS.unitConvert(xdataAvg);
-            // strings.add("sample avg: " + xdataAvg.maps(Round._3).toString());
+            strings.add("epoch avg: " + epochAvg.maps(DecimalForm._3));
+            // ---
+            int samples = netTrain.trainingData_length();
+            Scalar xdataAvg = SI.MILLISECONDS.unitConvert(epochAvg.divide(RealScalar.of(samples)));
+            strings.add("sample avg: " + xdataAvg.maps(DecimalForm._3));
           }
         }
         {

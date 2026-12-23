@@ -41,7 +41,6 @@ import ch.alpine.tensor.red.Times;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
-// TODO build demo that uses image
 @ReflectionMarker
 class Interp1MaskedDemo extends BaseNetDemo {
   public static final Clip DOMAIN = Clips.absoluteOne();
