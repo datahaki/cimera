@@ -105,6 +105,6 @@ public class Gridworld {
         gridworld.transfer();
     }
     for (int s = 0; s < 10; ++s)
-      IO.println(s+" -> "+gridworld.NN(RealScalar.of(s), false).maps(DecimalForm._2));
+      IO.println(s + " -> " + gridworld.NN(RealScalar.of(s), false).maps(DecimalForm._2));
   }
 }
