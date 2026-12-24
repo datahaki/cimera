@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.cimera.demo;
 
 import java.util.function.Supplier;
