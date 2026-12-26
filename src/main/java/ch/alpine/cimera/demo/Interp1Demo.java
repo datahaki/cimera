@@ -11,10 +11,10 @@ import ch.alpine.bridge.fig.plt.ListPlot;
 import ch.alpine.bridge.fig.plt.Plot;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.cicada.lay.NetLayer;
+import ch.alpine.cicada.los.LossType;
 import ch.alpine.cicada.mod.NetModel;
 import ch.alpine.cicada.run.TrainingData;
 import ch.alpine.cimera.BaseNetDemo;
-import ch.alpine.cimera.ErrorType;
 import ch.alpine.cimera.NetModelData;
 import ch.alpine.cimera.NetTrainComponent;
 import ch.alpine.cimera.OptLinearChain;
@@ -37,7 +37,7 @@ class Interp1Demo extends BaseNetDemo {
   public Integer variability = 5;
   public Integer samples = 30;
   public final OptLinearChain optLinearChain = new OptLinearChain(16);
-  public ErrorType errorType = ErrorType.SQUARED;
+  public LossType errorType = LossType.SQUARED;
 
   @Override
   public NetTrainComponent createNetTrainComponent() {

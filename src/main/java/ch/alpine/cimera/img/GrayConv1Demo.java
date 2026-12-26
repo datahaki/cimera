@@ -14,11 +14,11 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.cicada.lay.NetLayer;
 import ch.alpine.cicada.lay.NetLayers;
 import ch.alpine.cicada.lay.cnv.Convolution1DLayer;
+import ch.alpine.cicada.los.LossType;
 import ch.alpine.cicada.mod.NetModel;
 import ch.alpine.cicada.reg.NetRegularizations;
 import ch.alpine.cicada.run.TrainingData;
 import ch.alpine.cimera.BaseNetDemo;
-import ch.alpine.cimera.ErrorType;
 import ch.alpine.cimera.NetModelData;
 import ch.alpine.cimera.NetTrainComponent;
 import ch.alpine.tensor.Rational;
@@ -44,7 +44,7 @@ class GrayConv1Demo extends BaseNetDemo {
   public Integer kernelSize = 3;
   public Boolean bias = false;
   public Scalar l2 = RealScalar.of(0.001);
-  public ErrorType errorType = ErrorType.SQUARED;
+  public LossType errorType = LossType.SQUARED;
   public Boolean clip_xFF = false;
 
   @Override

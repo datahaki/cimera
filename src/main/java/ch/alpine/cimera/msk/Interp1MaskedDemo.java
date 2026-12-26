@@ -16,10 +16,10 @@ import ch.alpine.cicada.lay.NetChain;
 import ch.alpine.cicada.lay.NetLayer;
 import ch.alpine.cicada.lay.str.Flatten1Layer;
 import ch.alpine.cicada.lay.str.TransposeLayer;
+import ch.alpine.cicada.los.LossType;
 import ch.alpine.cicada.mod.NetModel;
 import ch.alpine.cicada.run.TrainingData;
 import ch.alpine.cimera.BaseNetDemo;
-import ch.alpine.cimera.ErrorType;
 import ch.alpine.cimera.NetModelData;
 import ch.alpine.cimera.NetTrainComponent;
 import ch.alpine.cimera.OptConv1DChain;
@@ -58,7 +58,7 @@ class Interp1MaskedDemo extends BaseNetDemo {
   public Mode mode = Mode.FFN;
   public final OptLinearChain optLinearChain = new OptLinearChain(40);
   public final OptConv1DChain optConv1DChain = new OptConv1DChain(16);
-  public ErrorType errorType = ErrorType.SQUARED;
+  public LossType errorType = LossType.SQUARED;
 
   @Override
   public NetTrainComponent createNetTrainComponent() {
