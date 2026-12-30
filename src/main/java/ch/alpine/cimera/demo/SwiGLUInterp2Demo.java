@@ -94,7 +94,7 @@ class SwiGLUInterp2Demo extends BaseNetDemo {
       {
         Show show = new Show("squared residual");
         ScalarBinaryOperator sbo = (x, y) -> {
-          Tensor p = Tensor.wrap(List.of(x, y));
+          Tensor p = Tensor.wrap(x, y);
           return AbsSquared.between((Scalar) netLayer.forward(p), truth(p));
         };
         show.add(DensityPlot.of(sbo, ext, cdg));

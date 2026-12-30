@@ -91,7 +91,7 @@ class Sigmoid2Demo extends BaseNetDemo {
       {
         Show show = new Show("error");
         ScalarBinaryOperator sbo = (x, y) -> {
-          Tensor p = Tensor.wrap(List.of(x, y));
+          Tensor p = Tensor.wrap(x, y);
           return (Scalar) netLayer.forward(p).subtract(truth.apply(p));
         };
         show.add(DensityPlot.of(sbo, ext, cdg));

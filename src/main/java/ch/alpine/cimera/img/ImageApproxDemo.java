@@ -81,7 +81,7 @@ class ImageApproxDemo extends BaseNetDemo {
       Tensor ydata = Tensors.reserve(samples * samples);
       for (Tensor x : px)
         for (Tensor y : py) {
-          Tensor p = Tensors.byRef(x, y);
+          Tensor p = Tensor.wrap(x, y);
           xdata.append(p);
           Tensor pixel = p.multiply(redux);
           ydata.append(interpolation.get(pixel));
